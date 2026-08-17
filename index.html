@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Boletas — Registro de cobranzas</title>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#1F2A24" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== PANTALLA DE LOGIN ===================== -->
+  <section id="login-screen" class="screen login-screen">
+    <div class="login-card">
+      <div class="ticket-mark">B</div>
+      <h1>Boletas</h1>
+      <p class="subtitle">Registro personal de cobranzas por vendedor</p>
+      <div id="google-btn"></div>
+      <p class="hint">Cada vendedor accede con su propia cuenta de Google. Las boletas quedan guardadas en tu Drive, nadie más las ve.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PANTALLA PRINCIPAL ===================== -->
+  <section id="app-screen" class="screen app-screen hidden">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="ticket-mark small">B</span>
+        <div>
+          <div class="user-name" id="user-name">—</div>
+          <div class="user-email" id="user-email">—</div>
+        </div>
+      </div>
+      <button id="logout-btn" class="btn-ghost">Salir</button>
+    </header>
+
+    <main class="content">
+
+      <!-- Resumen -->
+      <div class="summary-row">
+        <div class="summary-card">
+          <span class="summary-label">Pendientes de rendir</span>
+          <span class="summary-value" id="summary-pending-count">0</span>
+          <span class="summary-sub" id="summary-pending-amount">$0</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Rendidas</span>
+          <span class="summary-value" id="summary-rendered-count">0</span>
+          <span class="summary-sub" id="summary-rendered-amount">$0</span>
+        </div>
+      </div>
+
+      <!-- Formulario nueva boleta -->
+      <div class="card form-card">
+        <h2>Cargar boleta cobrada</h2>
+        <form id="boleta-form">
+          <div class="field-row">
+            <label>Cliente
+              <input type="text" id="f-cliente" required placeholder="Nombre del cliente" />
+            </label>
+            <label>N° de boleta
+              <input type="text" id="f-numero" required placeholder="0001-00001234" />
+            </label>
+          </div>
+          <div class="field-row">
+            <label>Monto
+              <input type="number" id="f-monto" required min="0" step="0.01" placeholder="0.00" />
+            </label>
+            <label>Fecha de cobro
+              <input type="date" id="f-fecha" required />
+            </label>
+          </div>
+          <label>Nota (opcional)
+            <input type="text" id="f-nota" placeholder="Observaciones" />
+          </label>
+          <button type="submit" class="btn-primary">Guardar boleta</button>
+        </form>
+      </div>
+
+      <!-- Acciones de rendición -->
+      <div class="card rendir-card">
+        <div class="rendir-info">
+          <h2>Rendir cuentas</h2>
+          <p>Selecciona las boletas pendientes y enviá el resumen a administración.</p>
+        </div>
+        <button id="rendir-btn" class="btn-stamp" disabled>Rendir seleccionadas</button>
+      </div>
+
+      <!-- Listado -->
+      <div class="list-section">
+        <div class="list-tabs">
+          <button class="tab-btn active" data-tab="pendientes">Pendientes</button>
+          <button class="tab-btn" data-tab="rendidas">Rendidas</button>
+        </div>
+        <div id="boletas-list" class="boletas-list"></div>
+        <p id="empty-state" class="empty-state hidden">No hay boletas cargadas todavía.</p>
+      </div>
+
+    </main>
+  </section>
+
+  <!-- Modal confirmación de rendición -->
+  <div id="rendir-modal" class="modal hidden">
+    <div class="modal-box">
+      <h2>Confirmar rendición</h2>
+      <p id="rendir-modal-summary"></p>
+      <div class="modal-actions">
+        <button id="rendir-cancel" class="btn-ghost">Cancelar</button>
+        <button id="rendir-confirm" class="btn-primary">Enviar a administración</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="config.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
